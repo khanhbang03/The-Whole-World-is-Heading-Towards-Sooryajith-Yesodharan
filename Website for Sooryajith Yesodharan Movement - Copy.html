@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Whole World is Heading Towards Sooryajith Yesodharan</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: radial-gradient(circle at top, #0a0a0a, #121212);
+      color: #f5f5f5;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin: 30px 0 10px;
+      color: #ffcc00;
+      text-shadow: 0 0 15px #ffaa00;
+      animation: pulse 2s infinite;
+    }
+
+    h2 {
+      color: #ccc;
+      margin-bottom: 15px;
+      font-weight: 400;
+    }
+
+    #map {
+      height: 500px;
+      width: 90%;
+      margin: 20px auto;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(255, 204, 0, 0.3);
+    }
+
+    .flag-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .flag {
+      margin: 10px;
+      text-align: center;
+    }
+
+    .flag img {
+      width: 40px;
+      border-radius: 5px;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    }
+
+    #counter {
+      font-size: 1.8rem;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #ffcc00;
+      text-shadow: 0 0 8px #ffaa00;
+    }
+
+    #musicBtn {
+      margin-top: 25px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px #ffaa00;
+    }
+
+    #musicBtn:hover {
+      background: #ffaa00;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ffcc00;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    @keyframes pulse {
+      0% { text-shadow: 0 0 5px #ffcc00; }
+      50% { text-shadow: 0 0 20px #ffaa00; }
+      100% { text-shadow: 0 0 5px #ffcc00; }
+    }
+  </style>
+</head>
+<body>
+  <h1>The Whole World is Heading Towards Sooryajith Yesodharan 🌍⚡</h1>
+  <h2>Countries joining the movement</h2>
+
+  <button id="musicBtn">▶ Play Music</button>
+
+  <div id="map"></div>
+
+  <div id="counter">Total Participants: <span id="participantCount">0</span></div>
+
+  <div class="flag-container" id="flags"></div>
+
+  <footer>© 2025 Sooryajith Yesodharan Global Movement | Made with ❤️</footer>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6cde7d962a.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Initialize map
+    const map = L.map('map').setView([20, 0], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Countries joining
+    const countries = [
+      { name: "India", lat: 10.0, lon: 76.3, flag: "https://flagcdn.com/w40/in.png" },
+      { name: "United States", lat: 38.90, lon: -77.03, flag: "https://flagcdn.com/w40/us.png" },
+      { name: "Australia", lat: -33.87, lon: 151.21, flag: "https://flagcdn.com/w40/au.png" },
+      { name: "Singapore", lat: 1.35, lon: 103.82, flag: "https://flagcdn.com/w40/sg.png" },
+      { name: "United Kingdom", lat: 51.50, lon: -0.12, flag: "https://flagcdn.com/w40/gb.png" },
+      { name: "Canada", lat: 45.42, lon: -75.69, flag: "https://flagcdn.com/w40/ca.png" },
+      { name: "France", lat: 48.85, lon: 2.35, flag: "https://flagcdn.com/w40/fr.png" },
+      { name: "Japan", lat: 35.68, lon: 139.69, flag: "https://flagcdn.com/w40/jp.png" },
+      { name: "Germany", lat: 52.52, lon: 13.40, flag: "https://flagcdn.com/w40/de.png" },
+      { name: "Brazil", lat: -15.79, lon: -47.88, flag: "https://flagcdn.com/w40/br.png" }
+    ];
+
+    // Add flags & markers
+    const flagContainer = document.getElementById("flags");
+    countries.forEach(c => {
+      const marker = L.marker([c.lat, c.lon]).addTo(map);
+      marker.bindPopup(`<b>${c.name}</b><br>Joined Sooryajith Yesodharan’s movement!`);
+      const div = document.createElement("div");
+      div.classList.add("flag");
+      div.innerHTML = `<img src="${c.flag}" alt="${c.name} flag"><br>${c.name}`;
+      flagContainer.appendChild(div);
+    });
+
+    // Counter animation
+    let count = 0;
+    const target = countries.length * 1500;
+    const counter = document.getElementById("participantCount");
+    const updateCounter = () => {
+      if (count < target) {
+        count += Math.floor(Math.random() * 120) + 50;
+        counter.textContent = count.toLocaleString();
+        requestAnimationFrame(updateCounter);
+      } else {
+        counter.textContent = target.toLocaleString();
+      }
+    };
+    updateCounter();
+
+    // Music controls
+    const musicBtn = document.getElementById("musicBtn");
+    const bgMusic = document.getElementById("bgMusic");
+    let playing = false;
+
+    musicBtn.addEventListener("click", () => {
+      if (!playing) {
+        bgMusic.play();
+        musicBtn.textContent = "⏸ Pause Music";
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "▶ Play Music";
+      }
+      playing = !playing;
+    });
+  </script>
+</body>
+</html>
